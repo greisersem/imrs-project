@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="multibot">
+  <compiler angle="degree" integrator="implicitfast"/>
+  <option gravity="0 0 -9.81" timestep="0.01"/>
+
+  <asset>
+    <mesh name="base_mesh" file="../STL/Korpus-90.stl" scale="1 1 1" />
+    <mesh name="wheel_fl_mesh" file="../STL/Mecanum wheel - left.STL" scale="0.001 0.001 0.001" />
+    <mesh name="wheel_fr_mesh" file="../STL/Mecanum wheel - right.STL" scale="0.001 0.001 0.001" />
+    <mesh name="wheel_rl_mesh" file="../STL/Mecanum wheel - right.STL" scale="0.001 0.001 0.001" />
+    <mesh name="wheel_rr_mesh" file="../STL/Mecanum wheel - left.STL" scale="0.001 0.001 0.001" />
+  </asset>
+
+  <default>
+    <joint limited="false" damping="0.1" />
+  </default>
+
+  <worldbody>
+    <geom name="ground" type="plane" size="5 5 0.1" rgba="0.9 0.9 0.9 1" contype="1" conaffinity="1" friction="1 1 1" />
+
+    <body name="base" pos="0 0 0.074">
+      <joint name="base_joint" type="free" />
+      <geom type="mesh" mesh="base_mesh" rgba="1 0.8 0 1" mass="2.5" contype="0" conaffinity="0" />
+
+      <body name="wheel_fl" pos="0.1 0.0985 -0.025" euler="0 0 0">
+        <joint name="joint_fl" type="hinge" axis="0 1 0" />
+        <body name="inner_wheel_fl" pos="-0.05 -0.023 -0.04860" euler="0 0 0"> 
+          <geom type="mesh" mesh="wheel_fl_mesh" rgba="0.3 0.3 0.3 1" contype="1" conaffinity="1" friction="1 1 1" mass="0.6" />
+        </body>
+      </body>
+
+      <body name="wheel_fr" pos="0.1 -0.0985 -0.025" euler="180 0 0">
+        <joint name="joint_fr" type="hinge" axis="0 -1 0" />
+        <body name="inner_wheel_fr" pos="-0.0505 -0.023 -0.0486" euler="0 0 0">
+          <geom type="mesh" mesh="wheel_fr_mesh" rgba="0.3 0.3 0.3 1" contype="1" conaffinity="1" friction="1 1 1" mass="0.6" />
+        </body>
+      </body>
+
+      <body name="wheel_rl" pos="-0.1 0.0985 -0.025" euler="0 0 0">
+        <joint name="joint_rl" type="hinge" axis="0 1 0" />
+        <body name="inner_wheel_rl" pos="-0.0505 -0.023 -0.0486" euler="0 0 0">
+          <geom type="mesh" mesh="wheel_rl_mesh" rgba="0.3 0.3 0.3 1" contype="1" conaffinity="1" friction="1 1 1" mass="0.6" />
+        </body>
+      </body>
+
+      <body name="wheel_rr" pos="-0.1 -0.0985 -0.025" euler="180 0 0">
+        <joint name="joint_rr" type="hinge" axis="0 -1 0" />
+        <body name="inner_wheel_rr" pos="-0.05 -0.023 -0.0486" euler="0 0 0">
+          <geom type="mesh" mesh="wheel_rr_mesh" rgba="0.3 0.3 0.3 1" contype="1" conaffinity="1" friction="1 1 1" mass="0.6" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor joint="joint_fl" ctrlrange="-1 1" gear="10" />
+    <motor joint="joint_fr" ctrlrange="-1 1" gear="10" />
+    <motor joint="joint_rl" ctrlrange="-1 1" gear="10" />
+    <motor joint="joint_rr" ctrlrange="-1 1" gear="10" />
+  </actuator>
+
+   <sensor>
+    <jointvel name="enc_fl" joint="joint_fl" />
+    <jointvel name="enc_fr" joint="joint_fr" />
+    <jointvel name="enc_rl" joint="joint_rl" />
+    <jointvel name="enc_rr" joint="joint_rr" />
+  </sensor>
+</mujoco>

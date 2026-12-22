@@ -1,0 +1,148 @@
+<mujoco model="multibot_standard">
+    <compiler angle="degree"/>
+    <option gravity="0 0 -9.81" timestep="0.001" integrator="implicitfast"/>
+    <visual>
+        <headlight ambient="0.45 0.45 0.45" diffuse="0.45 0.45 0.45"/>
+    </visual>
+
+    <asset>
+        <mesh name="base_mesh" file="../STL/Korpus-90.stl"/>
+        <mesh name="tire" file="../STL/wheel_in_stl9021.stl"/>
+    </asset>
+
+    <!-- 
+        Сюда вынесены классы от которых потом наследуются объекты.
+
+        Трение задается следующим образом: 
+        первое число - трение скольжения, 
+        второе - трение верчения,
+        третье - трение качения.
+        
+        Трение во всех объектах одинаковое, но если захочешь что-то менять,
+        то учитывай что между контактирующими объектами берется больший коэффициент, например
+        у одного "1 0.05 0.001" у второго "1 0.04 0.002", итоговое будет "1 0.05 0.002" 
+    -->
+    <default>
+        <!-- 
+            0.8 это справочное значение для резины, другие два числа 
+            при condim=3 не учитываются, их влияние мы не рассматриваем
+        -->
+        <geom friction="0.8 0.005 0.0001" condim="3"/>
+        <default class="wheel">
+            <!-- 
+                тут коэффициент демпфирования привода получен с помощью чата гпт, он взял логи из
+                проекта multibot_ros2, прогнал несколько экспериментов в mujoco и получил 
+                при каком коэффициенте демпфирования привода получаются похожие данные.
+                не совсем правильный эксперимент конечно, но хотя бы чем-то обоснованная цифра)
+             -->
+            <joint type="hinge" axis="0 1 0" damping="0.022"/>
+            <!-- контакт по наружному диаметру шины, не моделируем то что шина упругая и деформируется -->
+            <geom type="cylinder" size="0.045 0.01873547" euler="90 0 0" mass="0.15" rgba="0 0 0 0"/>
+        </default>
+        <default class="visual_wheel">
+            <geom type="mesh" mesh="tire" mass="0" contype="0" conaffinity="0" rgba="0.12 0.12 0.13 1"/>
+        </default>
+        <default class="motor">
+            <!-- ctrlrange это диапазон скорости в рад/с, forcerange это максимальный момент, взял из спецификации на моторы -->
+            <velocity kv="1" ctrlrange="-9.425 9.425" forcerange="-0.59 0.59"/>
+        </default>
+    </default>
+
+    <worldbody>
+        <geom type="plane" size="10 10 0.1" rgba="1 1 1 1"/>
+        <!-- Начало СК platform на 25 мм выше осей колёс, поэтому Z = 45 + 25 = 70 мм. -->
+        <body name="platform" pos="0 0 0.070">
+            <freejoint/>
+            <!-- вот насчет массы тушки не уверен, это в юрдф роса так написано было-->
+            <geom type="mesh" mesh="base_mesh" rgba="1 1 0 1" mass="4.5"/>
+
+            <!--
+                Расположение колёс относительно platform, вид сверху
+
+                                  X (вперёд)
+                                  ↑
+                      FL          │          FR
+                      ●───────────┼───────────●
+                      │           │           │
+                      │           │           │
+          Y (влево) ←─┼───────────O───────────┼──
+                      │        platform       │
+                      │           │           │
+                      ●───────────┼───────────●
+                      RL          │          RR
+
+                O — начало системы координат корпуса. Ось Z направлена вверх.
+                ● — центр колеса, через него проходит ось шарнира вдоль Y.
+
+                <body pos="..."/> задаёт центр колеса относительно platform.
+                В таблице размеры в мм, в атрибутах MJCF — в метрах.
+
+                                      X          Y       Z
+                FL  переднее левое   +93.01181  +100    -25
+                FR  переднее правое  +93.01181  -100    -25
+                RL  заднее левое     -93.01181  +100    -25
+                RR  заднее правое    -93.01181  -100    -25
+
+                По robot_3d_base.urdf.xacro база равна 186.02362 мм,
+                колея — 200 мм. Координаты X и Y равны половинам этих размеров
+                с учётом стороны. При старте высота осей над полом 70 − 25 = 45 мм.
+
+                <geom/> наследует из childclass="wheel" невидимый цилиндр
+                для контактов с полом. Его центр совпадает с началом body.
+
+                <geom class="visual_wheel"/> задаёт видимую сетку STL.
+                Начало STL лежит на внутреннем торце, ось колеса в файле — Z.
+                После поворота вокруг X смещаем сетку на половину ширины колеса
+                (37.47094 / 2 = 18.73547 мм), чтобы совместить центры.
+
+                Вид сзади вдоль +X, ось +Y направлена влево
+
+                     левое колесо       корпус       правое колесо
+                    ┌─────┬─────┐                   ┌─────┬─────┐
+                    │     ●     S                   S     ●     │
+                    └─────┴─────┘                   └─────┴─────┘
+                      Y от ● к S                      Y от ● к S
+                     −18.73547 мм                    +18.73547 мм
+
+                S — начало STL. Поворот вокруг X слева −90°, справа +90°.
+            -->
+            <body name="fl_wheel" childclass="wheel" pos="0.09301181 0.1 -0.025">
+                <joint name="fl_wheel_joint"/>
+                <geom/>
+                <geom class="visual_wheel" pos="0 -0.01873547 0" euler="-90 0 0"/>
+            </body>
+            <body name="fr_wheel" childclass="wheel" pos="0.09301181 -0.1 -0.025">
+                <joint name="fr_wheel_joint"/>
+                <geom/>
+                <geom class="visual_wheel" pos="0 0.01873547 0" euler="90 0 0"/>
+            </body>
+            <body name="rl_wheel" childclass="wheel" pos="-0.09301181 0.1 -0.025">
+                <joint name="rl_wheel_joint"/>
+                <geom/>
+                <geom class="visual_wheel" pos="0 -0.01873547 0" euler="-90 0 0"/>
+            </body>
+            <body name="rr_wheel" childclass="wheel" pos="-0.09301181 -0.1 -0.025">
+                <joint name="rr_wheel_joint"/>
+                <geom/>
+                <geom class="visual_wheel" pos="0 0.01873547 0" euler="90 0 0"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <velocity class="motor" name="fl_motor" joint="fl_wheel_joint"/>
+        <velocity class="motor" name="fr_motor" joint="fr_wheel_joint"/>
+        <velocity class="motor" name="rl_motor" joint="rl_wheel_joint"/>
+        <velocity class="motor" name="rr_motor" joint="rr_wheel_joint"/>
+    </actuator>
+
+     <sensor>
+        <jointvel name="fl_enc" joint="fl_wheel_joint"/>
+        <jointvel name="fr_enc" joint="fr_wheel_joint"/>
+        <jointvel name="rl_enc" joint="rl_wheel_joint"/>
+        <jointvel name="rr_enc" joint="rr_wheel_joint"/>
+        <framepos name="robot_pos" objtype="xbody" objname="platform"/>
+        <framelinvel name="robot_linvel" objtype="xbody" objname="platform"/>
+        <frameangvel name="robot_angvel" objtype="xbody" objname="platform"/>
+     </sensor>
+</mujoco>
