@@ -1,0 +1,200 @@
+{
+  "mass_kg": 4.38,
+  "cases": [
+    "base",
+    "robot_kg_3.066",
+    "robot_kg_3.504",
+    "robot_kg_3.942",
+    "mu_0.4",
+    "mu_0.6",
+    "mu_1",
+    "mu_1.2",
+    "com_front",
+    "com_left",
+    "wheelbase_m_0.12",
+    "wheelbase_m_0.14",
+    "wheelbase_m_0.16",
+    "diameter_m_0.07",
+    "diameter_m_0.11",
+    "width_m_0.02",
+    "width_m_0.03"
+  ],
+  "routes": [
+    "straight",
+    "turn",
+    "arc",
+    "square"
+  ],
+  "settings": {
+    "base": {
+      "factor": "base",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "robot_kg_3.066": {
+      "factor": "robot_kg",
+      "robot_kg": 3.066,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "robot_kg_3.504": {
+      "factor": "robot_kg",
+      "robot_kg": 3.504,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "robot_kg_3.942": {
+      "factor": "robot_kg",
+      "robot_kg": 3.942,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "mu_0.4": {
+      "factor": "mu",
+      "robot_kg": 4.38,
+      "mu": 0.4,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "mu_0.6": {
+      "factor": "mu",
+      "robot_kg": 4.38,
+      "mu": 0.6,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "mu_1": {
+      "factor": "mu",
+      "robot_kg": 4.38,
+      "mu": 1.0,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "mu_1.2": {
+      "factor": "mu",
+      "robot_kg": 4.38,
+      "mu": 1.2,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "com_front": {
+      "factor": "com",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "front",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "com_left": {
+      "factor": "com",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "left",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "wheelbase_m_0.12": {
+      "factor": "wheelbase_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.12,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "wheelbase_m_0.14": {
+      "factor": "wheelbase_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.14,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "wheelbase_m_0.16": {
+      "factor": "wheelbase_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.16,
+      "diameter_m": 0.09,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "diameter_m_0.07": {
+      "factor": "diameter_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.07,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "diameter_m_0.11": {
+      "factor": "diameter_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.11,
+      "width_m": 0.03747094,
+      "dt": 0.00025
+    },
+    "width_m_0.02": {
+      "factor": "width_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.02,
+      "dt": 0.00025
+    },
+    "width_m_0.03": {
+      "factor": "width_m",
+      "robot_kg": 4.38,
+      "mu": 0.8,
+      "com": "center",
+      "wheelbase_m": 0.18602362,
+      "diameter_m": 0.09,
+      "width_m": 0.03,
+      "dt": 0.00025
+    }
+  }
+}
