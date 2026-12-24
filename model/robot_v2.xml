@@ -6,7 +6,7 @@
     </visual>
 
     <asset>
-        <mesh name="base_mesh" file="../STL/Korpus-90.stl"/>
+        <mesh name="base_mesh" file="../STL/Korpus-90.STL"/>
         <mesh name="tire" file="../STL/wheel_in_stl9021.stl"/>
     </asset>
 
